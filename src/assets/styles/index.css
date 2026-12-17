@@ -1,0 +1,185 @@
+/* ==========================================
+   1. CSS 变量定义
+   ========================================== */
+:root {
+    /* Minecraft 经典配色 */
+    --mc-primary: #3cb055;       /* 主绿色 (草方块) */
+    --mc-primary-hover: #4cd868;
+    --mc-primary-dark: #1a4d23;  /* 边框深绿 */
+    --mc-bg-dark: #1e1e1e;       /* 深灰背景 */
+    --mc-panel-bg: rgba(30, 30, 30, 0.85); /* 半透明面板 */
+    --mc-text-main: #ffffff;
+    --mc-text-gray: #aaaaaa;
+    --mc-border-color: #555555;
+
+    /* 字体设置 */
+    /* Press Start 2P 不包含中文字形，中文会自动回退到微软雅黑 */
+    --font-pixel: 'Press Start 2P', 'Microsoft YaHei', 'PingFang SC', monospace;
+    --font-normal: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+/* ==========================================
+   1.1 Element Plus 暗色主题微调
+   （配合 index.html 的 <html class="dark"> 使用）
+   ========================================== */
+html.dark {
+    --el-color-primary: #3cb055;
+    --el-color-primary-light-3: #5bc471;
+    --el-color-primary-light-5: #7ed08f;
+    --el-color-primary-light-7: #a5dfb1;
+    --el-color-primary-light-8: #b9e6c2;
+    --el-color-primary-light-9: #1f3a26;
+    --el-color-primary-dark-2: #2f8c44;
+
+    --el-bg-color: #1e1e1e;
+    --el-bg-color-page: #181818;
+    --el-bg-color-overlay: #242424;
+    --el-fill-color-blank: #1e1e1e;
+    --el-fill-color-light: #2a2a2a;
+    --el-fill-color-lighter: #262626;
+    --el-fill-color-dark: #333;
+    --el-fill-color-darker: #3a3a3a;
+
+    --el-text-color-primary: #f5f5f5;
+    --el-text-color-regular: #cccccc;
+    --el-text-color-secondary: #999999;
+    --el-text-color-placeholder: #666666;
+    --el-text-color-disabled: #555555;
+
+    --el-border-color: #444444;
+    --el-border-color-light: #3a3a3a;
+    --el-border-color-lighter: #333333;
+    --el-border-color-extra-light: #2a2a2a;
+    --el-border-color-dark: #555555;
+
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: #1a1a1a;
+    --el-table-border-color: #333333;
+    --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.05);
+    --el-table-text-color: #cccccc;
+    --el-table-header-text-color: #ffffff;
+}
+
+/* ==========================================
+   2. 基础样式重置 (Reset)
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #app {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-normal);
+    background-color: #111; /* 兜底深色背景 */
+    color: var(--mc-text-main);
+    overflow: hidden; /* 防止页面出现原生滚动条，如果内容多可通过内部容器滚动 */
+}
+
+/* 移除列表的默认样式 */
+ul, ol {
+    list-style: none;
+}
+
+/* 移除 a 标签默认样式 */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 页面容器统一宽度 */
+.page-container {
+    width: 100%;
+}
+
+/* 表格表头文字保持高亮 */
+.el-table th.el-table__cell {
+    color: #fff;
+}
+
+/* 分页组件暗色适配 */
+.el-pagination {
+    --el-pagination-bg-color: #1e1e1e;
+    --el-pagination-button-bg-color: #2a2a2a;
+    --el-pagination-text-color: #ccc;
+    --el-pagination-button-color: #ccc;
+}
+
+/* 表单 / 输入框统一暗色 */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+    background-color: #111;
+    box-shadow: 0 0 0 1px #444 inset;
+}
+
+.el-input__inner,
+.el-textarea__inner,
+.el-select__placeholder,
+.el-select__selected-item {
+    color: #eee;
+}
+
+
+/* ==========================================
+   3. 全屏背景图设置 (参考 minecraft.net)
+   ========================================== */
+.mc-bg-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* 注意：这里的路径引用了 assets/images 下的图片，Vite 会正确解析 */
+    background-image: url('../images/back.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated; /* 如果背景是像素画，开启这个防止模糊 */
+}
+
+/* 背景半透明遮罩，让前景文字更清晰 */
+.mc-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* 60% 黑色遮罩 */
+    z-index: 1;
+}
+
+/* 确保内容在遮罩层之上 */
+.mc-content-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   4. 自定义滚动条 (Webkit内核)
+   ========================================== */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+    border-left: 1px solid #333;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border: 1px solid #111;
+    /* 像素风格不需要圆角 */
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--mc-primary); /* 悬停时变绿 */
+}

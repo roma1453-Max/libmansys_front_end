@@ -1,0 +1,116 @@
+/* ==========================================
+   Minecraft 风格 UI 组件库
+   ========================================== */
+
+/* ================= 按钮 (Button) ================= */
+.mc-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    color: #fff;
+    background-color: var(--mc-primary);
+    border: 3px solid var(--mc-primary-dark);
+    border-radius: 0;
+    cursor: pointer;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.4);
+    /* 模拟立体感的硬阴影 */
+    box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.2), inset 4px 4px 0 rgba(255, 255, 255, 0.2);
+    transition: background-color 0.1s;
+    user-select: none;
+}
+
+.mc-btn:hover:not(:disabled) {
+    background-color: var(--mc-primary-hover);
+}
+
+.mc-btn:active:not(:disabled) {
+    box-shadow: inset 4px 4px 0 rgba(0, 0, 0, 0.3);
+    transform: translateY(2px); /* 按下时下沉 */
+}
+
+.mc-btn:disabled {
+    background-color: #666;
+    border-color: #333;
+    cursor: not-allowed;
+    text-shadow: none;
+    color: #aaa;
+}
+
+/* 按钮尺寸变体 */
+.mc-btn-block {
+    width: 100%; /* 占满整行 */
+}
+.mc-btn-large {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+/* 危险操作按钮 (如删除) */
+.mc-btn-danger {
+    background-color: #c73030;
+    border-color: #751414;
+}
+.mc-btn-danger:hover:not(:disabled) {
+    background-color: #e63b3b;
+}
+
+/* ================= 面板/卡片 (Panel/Card) ================= */
+.mc-panel {
+    background-color: var(--mc-panel-bg);
+    border: 3px solid var(--mc-border-color);
+    padding: 30px;
+    /* 像素风阴影，不使用模糊阴影 */
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5);
+    color: var(--mc-text-main);
+}
+
+.mc-panel-title {
+    font-family: var(--font-pixel);
+    font-size: 20px;
+    color: #ffaa00; /* 经典的金色标题 */
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #000;
+    letter-spacing: 2px;
+}
+
+/* ================= 输入框 (Input) ================= */
+.mc-input-group {
+    margin-bottom: 20px;
+}
+
+.mc-label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--mc-text-gray);
+}
+
+.mc-input {
+    width: 100%;
+    padding: 12px;
+    background-color: #111;
+    border: 2px solid var(--mc-border-color);
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.2s;
+}
+
+.mc-input:focus {
+    border-color: var(--mc-primary);
+}
+
+.mc-input::placeholder {
+    color: #555;
+}
+
+/* ================= 像素字体辅助类 ================= */
+.font-pixel {
+    font-family: var(--font-pixel);
+}
